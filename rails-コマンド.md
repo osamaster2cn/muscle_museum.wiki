@@ -1,0 +1,70 @@
+```
+# railsアプリケーションを作成する
+rails バージョン new アプリケーション名
+
+# railsサーバーを実行する
+rails server
+rails s
+
+# railsサーバープロセスを落とす
+$ ps aux | grep puma
+ec2-user 12293  0.3 12.2 950784 123988 ?       Sl   08:00   0:01 puma: cluster worker 0: 4140 [sample_app]   
+
+$ kill -9 PID
+$ kill -9 <出てきたプロセス番号>
+
+# rubyのverを確認する
+ruby -v
+
+# Railsアプリケーションを対話的に操作することができる便利なツール
+rails console
+
+# コントローラを生成する
+rails g controller <コントローラ名> <アクション名>
+
+# 生成したコントローラを元に戻す
+rails d controller <コントローラ名> <アクション名>
+
+# モデルを生成する
+rails g model <モデル名>
+
+# DBにmigrateする
+rails db:migrate
+
+# DBの内容をリセットする(環境によってはWebサーバの再起動が必要な場合も)
+rails db:migrate:reset
+
+# 1つ前の状態に戻す
+rails db:rollback
+
+# 最初の状態に戻す
+rails db:migrate VERSION=0
+
+# seed.rbファイルに定義したユーザをDBに作成する
+rails db:seed
+
+# テストの実行
+rails test
+rails t
+
+# 指定したファイルのテストだけ実行
+rails test <テストファイル名>
+
+# コンソールを開く
+rails console
+
+# コンソールをサンドボックスモード(終了時にロールバックされるモード)で開く
+rails console —sandbox
+
+# ルーター一覧の確認
+rails routes
+
+# ミドルウェア一覧の確認
+rails middleware
+
+# メイラーの生成
+ails generate mailer UserMailer
+
+* railsのコマンドラインツール
+    * https://railsguides.jp/command_line.html
+```
