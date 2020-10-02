@@ -34,6 +34,9 @@ rails db:migrate
 # DBの内容をリセットする(環境によってはWebサーバの再起動が必要な場合も)
 rails db:migrate:reset
 
+# 既存テーブルにカラムを追加するマイグレーションファイルの作成例
+rails generate migration AddNameToUsers name:string
+
 # 1つ前の状態に戻す
 rails db:rollback
 
