@@ -59,7 +59,7 @@ rails console
 # コンソールをサンドボックスモード(終了時にロールバックされるモード)で開く
 rails console —sandbox
 
-# ルーター一覧の確認
+# ルーター一覧の確認 => viewのhtmlファイルにリンクのパス記載する時に使用する
 rails routes
 
 # ミドルウェア一覧の確認
