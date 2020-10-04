@@ -43,6 +43,9 @@ rails db:rollback
 # 最初の状態に戻す
 rails db:migrate VERSION=0
 
+# database.ymlの設定内容に従ってデータベースを作成する
+rails db:create
+
 # データベースをリセットする
 rails db:reset
 
