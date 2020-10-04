@@ -43,6 +43,9 @@ rails db:rollback
 # 最初の状態に戻す
 rails db:migrate VERSION=0
 
+# データベースをリセットする
+rails db:reset
+
 # seed.rbファイルに定義したユーザをDBに作成する
 rails db:seed
 
