@@ -25,6 +25,12 @@ rails g controller <コントローラ名> <アクション名>
 # 生成したコントローラを元に戻す
 rails d controller <コントローラ名> <アクション名>
 
+# database.ymlの設定内容に従ってデータベースを作成する
+rails db:create
+
+# データベースを削除する
+rails db:drop
+
 # モデルを生成する
 rails g model <モデル名>
 
@@ -42,12 +48,6 @@ rails db:rollback
 
 # 最初の状態に戻す
 rails db:migrate VERSION=0
-
-# database.ymlの設定内容に従ってデータベースを作成する
-rails db:create
-
-# データベースをリセットする
-rails db:reset
 
 # seed.rbファイルに定義したユーザをDBに作成する
 rails db:seed
