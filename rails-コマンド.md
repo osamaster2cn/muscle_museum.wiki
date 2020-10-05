@@ -49,8 +49,11 @@ rails db:rollback
 # 最初の状態に戻す
 rails db:migrate VERSION=0
 
-# seed.rbファイルに定義したユーザをDBに作成する
+# seed.rbファイルに定義したデータをDBに作成する
 rails db:seed
+
+# DBのリセット、マイグレート、データ投入を一度に行う
+rails db:migrate:reset db:seed
 
 # テストの実行
 rails test
