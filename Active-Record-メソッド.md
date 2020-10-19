@@ -1,3 +1,5 @@
+[Active Record クエリインターフェイス](https://railsguides.jp/active_record_querying.html)
+
 * 指定されたidのユーザを取得
 ```
 @user = User.find(params[:id])
