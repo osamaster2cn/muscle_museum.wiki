@@ -28,3 +28,21 @@ end
 @user = User.find(params[:id])
 @image = @user.images
 ```
+
+* 生SQLの書き方例
+```
+    # ユーザに紐づく画像一覧を取得
+    query = <<-SQL.strip_heredoc
+     SELECT t1.id,
+            t1.title,
+            t1.image,
+            t2.category_name
+       FROM images t1
+       LEFT OUTER JOIN categories t2
+         ON t1.category_id = t2.id
+      WHERE t1.user_id = ?
+       ;
+    SQL
+
+    @image = Image.find_by_sql([query, params[:id]])
+```
