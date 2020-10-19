@@ -4,14 +4,16 @@
 ```
 
 * ユーザに紐づく画像一覧を取得
-``` User.rb
+User.rb
+```
 class User < ApplicationRecord
   has_many :images, dependent: :destroy
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 end
 ```
-``` Image.rb
+Image.rb
+```
 class Image < ApplicationRecord
   belongs_to :user
   validates :user_id, presence: true
@@ -19,8 +21,8 @@ class Image < ApplicationRecord
   mount_uploader :image, ImageUploader
 end
 ```
-
-```user_controller.rb
+user_controller.rb
+```
 @user = User.find(params[:id])
 @image = @user.images
 ```
