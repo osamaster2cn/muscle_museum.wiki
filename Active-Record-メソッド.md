@@ -31,6 +31,7 @@ end
 
 * 生SQLの書き方例
 ```
+  def show
     # ユーザに紐づく画像一覧を取得
     query = <<-SQL.strip_heredoc
      SELECT t1.id,
@@ -45,4 +46,5 @@ end
     SQL
 
     @image = Image.find_by_sql([query, params[:id]])
+  end
 ```
