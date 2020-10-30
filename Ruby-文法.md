@@ -114,6 +114,23 @@ else
     条件A, Bのどちらにも一致しない時の処理
 end
 
+# 通常if
+point = 7
+day = 1
+# 1日であればポイント5倍
+if day == 1
+    point *= 5
+end
+point #=> 35
+
+# 後値if
+point = 7
+day = 1
+# 1日であればポイント5倍
+point *= 5 if day == 1
+point #=> 35
+
+
 # for文
 for 変数 in オブジェクト do #doは複数行記述であれば省略可
     処理
@@ -124,7 +141,7 @@ while 条件式 do #doは複数行記述であれば省略可
     処理１
 end
 ```
-# 真偽値
+# 真偽値/論理演算子
 ```
 # falseまたはnilであれば偽
 # それ以外は全て真
@@ -136,6 +153,21 @@ if data
 else
   'データはありません'
 end
+
+t1 = true
+t2 = true
+f1 = false
+
+# OR
+t1 || t2 #=> true
+t1 || f1 #=> true
+
+# AND
+t1 && t2 #=> true
+t1 && f1 #=> false
+
+# !演算子で反転
+!t1 #=> false
 ```
 
 # メソッド/クラス
@@ -149,7 +181,12 @@ end
 # メソッド
 def メソッド名(引数) #引数は呼び出し側からメソッドに渡される値のこと
     処理
-    return 戻り値 #必要な場合のみ記述
+    return 戻り値 #必要な場合のみ記述 Rubyでは主流ではない
+end
+
+# メソッド名はスネークケースで
+def hello_world
+   'Hello Wolrd'
 end
 
 # クラス
