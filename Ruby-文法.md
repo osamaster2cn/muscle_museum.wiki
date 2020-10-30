@@ -64,6 +64,18 @@ puts "#{5*5}"
 
 # 一重引用符か二重引用符どちらを使用するかは、お好きな方で良い。
 # チームのコーディング規約に従う
+
+# %記法
+# %q! !はシングルクオートで囲んだことと同じになる
+puts %q!He said,"Don't speak."! #=> He said,"Don't speak."
+
+# %Q! !はダブルクオートで囲んだことと同じになる(改行文字や式展開が使える)
+something = "Hello."
+puts %Q!He said,"#{something}"!  #=> He said,"Hello."
+
+# %! !もダブルクオートで囲んだことと同じになる
+something = " Bye."
+puts %!He said,"#{something}"!  #=> He said,"Bye."
 ```
 
 # 数値
