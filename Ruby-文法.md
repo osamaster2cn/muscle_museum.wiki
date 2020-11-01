@@ -142,13 +142,12 @@ day = 1
 point *= 5 if day == 1
 point #=> 35
 
-
-# for文
+# for文(Rubyではあまり使わない)
 for 変数 in オブジェクト do #doは複数行記述であれば省略可
     処理
 end
 
-# while文
+# while文(Rubyではあまり使わない)
 while 条件式 do #doは複数行記述であれば省略可
     処理１
 end
@@ -219,14 +218,13 @@ nil.to_s.empty?
 
 # ブロック記法
 ```
-# ブロック
-(1..5).each { |i| puts 2 * I }
-
-2
-4
-6
-8
-10
+# ブロックによる繰り返し処理
+numbers = [1,2,3,4]
+sum = 0
+numbers.each do |n|
+  sum += n
+end
+puts sum #=> 10
 
 # ブロック記法の例
 %w[A B C].map { |char| char.downcase }
