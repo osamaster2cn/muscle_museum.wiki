@@ -303,9 +303,18 @@ sprintf('%0.3f', 1.2) #=>"1,200"
 
 # ライブラリの読み込み
 ```
+# 1回のみの読み込み(ライブラリが変更されても、修正が反映されない)
 require ライブラリ名
 
 # Dateクラスを使用する時
 require 'date'
 Date.today
+
+# 自分で作成したクラスを読み込む時
+require './sample.rb'
+# .rbは省略可
+require './sample'
+
+# 毎回無条件に読み込み
+load ライブラリ名
 ```
