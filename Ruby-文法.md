@@ -300,3 +300,12 @@ puts time.strftime("%Y/%m/%d %H:%M:%S")
 # 小数
 sprintf('%0.3f', 1.2) #=>"1,200"
 ```
+
+# ライブラリの読み込み
+```
+require ライブラリ名
+
+# Dateクラスを使用する時
+require 'date'
+Date.today
+```
