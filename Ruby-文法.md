@@ -226,6 +226,12 @@ numbers.each do |n|
 end
 puts sum #=> 10
 
+# do...endの替わりに{}も使用できる(1行などコンパクトに書きたい時)
+numbers = [1,2,3,4]
+sum = 0
+numbers.each {|n| sum += n}
+puts sum #=> 10
+
 # ブロック記法の例
 %w[A B C].map { |char| char.downcase }
 => ["a", "b", "c"]
