@@ -1,4 +1,5 @@
 # テストコードの雛形
+```
 require 'minitest/autorun'
 
 class SampleTest < Minitest::Test
@@ -6,3 +7,4 @@ class SampleTest < Minitest::Test
     assert_equal 'RUBY','ruby'.upcase
   end
 end
+```
