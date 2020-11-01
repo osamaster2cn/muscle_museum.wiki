@@ -113,6 +113,12 @@ books = {
 books.each do |key, val|
   puts "#{key},#{val}円"
 end
+
+# mapメソッド(各要素に対してブロックを評価した結果を、新しい配列にして返す)
+# numberの各要素を10倍にし、新しい配列new_numbersを返す
+numbers = [1, 2, 3, 4, 5]
+new_numbers = numbers.map{ |n| n * 10}
+puts new_numbers #=> [10, 20, 30, 40, 50]
 ```
 
 # 制御構文
