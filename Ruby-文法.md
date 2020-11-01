@@ -119,6 +119,35 @@ end
 numbers = [1, 2, 3, 4, 5]
 new_numbers = numbers.map{ |n| n * 10}
 puts new_numbers #=> [10, 20, 30, 40, 50]
+
+# selectメソッド(各要素に対して、ブロックを評価し、その戻り値が真の要素を集めた配列を返す)
+numbers = [1, 2, 3, 4, 5, 6]
+# 偶数の値のみ返す
+even_numbers = numbers.select{ |n| n.even?}
+even_numbers #=> [2, 4, 6]
+
+# rejectメソッド(各要素に対して、ブロックを評価し、その戻り値が偽の要素を集めた配列を返す)
+numbers = [1, 2, 3, 4, 5, 6]
+# 偶数の値以外(奇数)のみ返す
+even_numbers = numbers.reject{ |n| n.even?}
+even_numbers #=> [1, 3, 5]
+
+# 繰り返し計算を行う
+# eachメソッドを使用した書き方
+numbers = [1, 2, 3, 4]
+sum = 0
+numbers.each {|n| sum += n}
+puts sum #=> 10
+
+# injectメソッドを使用した書き方
+numbers = [1, 2, 3, 4]
+sum = numbers.inject(0) {|result, n| result + n}
+# 1回目 : result=0、n=1で、0+1=1。これが次のresultに入る。 
+# 2回目 : result=1、n=2で、1+2=3。この結果が次のresultに入る。
+# 3回目 : result=3、n=3で、3+3=6。この結果が次のresultに入る。
+# 4回目 : result=6、n=4で、6+4=10。最後の要素に達したのでこれがinjectメソッドの戻り値になる。
+puts sum #=> 10
+
 ```
 
 # 制御構文
