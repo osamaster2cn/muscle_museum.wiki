@@ -316,6 +316,23 @@ puts some_method
 
 ```
 
+# 範囲
+```
+# 範囲オブジェクト
+a = [1,2,3,4,5]
+a[1..3] #=> [2,3,4]
+a[1...3] #=> [2,3]
+
+# 条件の範囲も簡単に書き換えられる
+def liquid?(temperature)
+  0 <= temperature && temperature < 100
+end
+
+def liquid?(temperature)
+  (0..100).include?(temperature)
+end
+```
+
 # 比較演算子
 ```
 ==　# 等しい
