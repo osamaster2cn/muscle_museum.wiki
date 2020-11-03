@@ -148,6 +148,13 @@ sum = numbers.inject(0) {|result, n| result + n}
 # 4回目 : result=6、n=4で、6+4=10。最後の要素に達したのでこれがinjectメソッドの戻り値になる。
 puts sum #=> 10
 
+# each_with_index(配列の添字を取得する)
+fruits = ['apple', 'orange', 'melon']
+# ブロック引数のiには0,1,2...と要素の添字が入る
+fruits.each_with_index { |fruit, i| puts "#{i},#{fruit}" }
+#=> 0,apple
+#=> 1,orange
+#=> 2,melon
 ```
 
 # 制御構文
