@@ -155,6 +155,9 @@ fruits.each_with_index { |fruit, i| puts "#{i},#{fruit}" }
 #=> 0,apple
 #=> 1,orange
 #=> 2,melon
+
+# map.with_indexでも可能
+fruits.map.with_index { |fruit, i| puts "#{i},#{fruit}" }
 ```
 
 # 制御構文
