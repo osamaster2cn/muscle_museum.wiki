@@ -209,7 +209,20 @@ numbers.each do |n|
 end
 
 # throw/catch文(ループを抜ける(大外のループまで抜ける))(例外処理とは関係ないので注意)
-
+fruits = ['apple','melon','orange']
+numbers = [1,2,3]
+catch :done do
+  fruits.shuffle.each do |fruit|
+    numbers.shuffle.each do |n|
+      puts "#{fruits}, #{n}"
+      # 'orange'と3の組み合わせの場合
+      if fruit == 'orange' && n ==3
+        # 全ての処理を抜ける
+        throw :done
+      end
+    end
+  end
+end
 ```
 
 # 真偽値/論理演算子
