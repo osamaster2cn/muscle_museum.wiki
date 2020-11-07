@@ -161,7 +161,6 @@ fruits.map.with_index { |fruit, i| puts "#{i},#{fruit}" }
 {キー1 => 値1, キー2 => 値2, キー3 => 値3}
 currencies = {'japan' => 'yen', 'us' => 'dollar', 'india' => 'rupee'}
 
-
 # 改行可能
 currencies = {
   'japan' => 'yen',
@@ -184,6 +183,27 @@ currencies.delete('italy')
 currencies.each do |key, value|
   puts "#{key} : #{value}"
 end
+```
+
+# シンボル
+```
+:シンボルの名前
+:apple
+
+################
+# 文字列との違い
+################
+# クラス
+:apple.class #=> Symbol
+'apple'.class #=> String
+
+# シンボルはRuby内部の整数
+# 文字列はStringオブジェクト
+
+# シンボルは文字列よりも高速に処理できる
+'apple' == 'apple'
+:apple == :apple
+
 ```
 
 # 制御構文
