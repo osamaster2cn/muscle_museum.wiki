@@ -151,6 +151,19 @@ fruits.each_with_index { |fruit, i| puts "#{i},#{fruit}" }
 
 # map.with_indexでも可能
 fruits.map.with_index { |fruit, i| puts "#{i},#{fruit}" }
+
+# Rubyはデータ型が混在する配列も生成可能
+person = {
+  # 文字列
+  name: 'Alice',
+  # 数値
+  age: 20,
+  # 配列
+  friends:['Bob','Carol'],
+  # ハッシュ
+  phones:{home:'1234-0000',mobile:'5678-0000'}
+}
+
 ```
 # ハッシュ(連想配列)
 ```
@@ -204,6 +217,20 @@ end
 'apple' == 'apple'
 :apple == :apple
 
+# ハッシュのキーによく使用される(文字列をキーにするよりも高速)
+currencies = {
+  :japan => 'yen',
+  :us => 'dollar',
+  :india => 'rupee'}
+
+currencies[:italy] 
+
+#  シンボルは「キー:値」での書き方でもハッシュを生成できる(「:コロン」の位置が逆になる)
+currencies = {
+  japan :'yen',
+  us :'dollar',
+  india :'rupee'}
+
 # 文字列は同じ文字列でも別オブジェクト
 # シンボルは同じシンボルであれば同じオブジェクトになるためメモリ効率がよい
 'apple'.object_id #=> 70363037037880
@@ -222,8 +249,6 @@ string
 # シンボルは破壊的変更が不可能(イミュータブル)
 symbol = :apple
 symbol.upcase!
-
-
 ```
 
 # 制御構文
