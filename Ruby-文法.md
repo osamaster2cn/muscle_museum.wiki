@@ -102,13 +102,6 @@ puts %!He said,"#{something}"!  #=> He said,"Bye."
 # 配列の生成
 array = [1, 2, 3] 
 
-# 連想配列
-books = {
-  "Python入門" => 800,
-  "Ruby入門" => 700,
-  "C++入門" => 600
-}
-
 # イテレータ
 books.each do |key, val|
   puts "#{key},#{val}円"
@@ -158,6 +151,39 @@ fruits.each_with_index { |fruit, i| puts "#{i},#{fruit}" }
 
 # map.with_indexでも可能
 fruits.map.with_index { |fruit, i| puts "#{i},#{fruit}" }
+```
+# ハッシュ(連想配列)
+```
+# 空のハッシュを作る
+{}
+
+# キーと値の組み合わせを3つ格納するハッシュ
+{キー1 => 値1, キー2 => 値2, キー3 => 値3}
+currencies = {'japan' => 'yen', 'us' => 'dollar', 'india' => 'rupee'}
+
+
+# 改行可能
+currencies = {
+  'japan' => 'yen',
+  'us' => 'dollar',
+  'india' => 'rupee'}
+
+# 要素の追加
+ハッシュ[キー] = 値
+currencies['italy'] = 'euro'
+
+# 要素の取得
+ハッシュ[キー]
+currencies['italy'] #=> 'euro'
+
+# 要素の削除
+ハッシュ.delete(キー)
+currencies.delete('italy')
+
+# ハッシュの繰り返し処理
+currencies.each do |key, value|
+  puts "#{key} : #{value}"
+end
 ```
 
 # 制御構文
