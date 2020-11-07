@@ -194,15 +194,35 @@ end
 # 文字列との違い
 ################
 # クラス
-:apple.class #=> Symbol
 'apple'.class #=> String
+:apple.class #=> Symbol
 
-# シンボルはRuby内部の整数
 # 文字列はStringオブジェクト
+# シンボルはRuby内部の整数
 
 # シンボルは文字列よりも高速に処理できる
 'apple' == 'apple'
 :apple == :apple
+
+# 文字列は同じ文字列でも別オブジェクト
+# シンボルは同じシンボルであれば同じオブジェクトになるためメモリ効率がよい
+'apple'.object_id #=> 70363037037880
+'apple'.object_id #=> 70363036621920
+'apple'.object_id #=> 70363044179100
+
+:apple.object_id #=> 1159068
+:apple.object_id #=> 1159068
+:apple.object_id #=> 1159068
+
+# 文字列は破壊的変更が可能(ミュータブル)
+string = 'apple'
+string.upcase!
+string
+
+# シンボルは破壊的変更が不可能(イミュータブル)
+symbol = :apple
+symbol.upcase!
+
 
 ```
 
