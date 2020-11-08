@@ -385,8 +385,8 @@ def buy_burger(menu, drink: true , potato: true)
 end
 
 # キーワード引数を使う場合の呼び出し方
-buy_burger('cheese', drink:true, potato:true)
-buy_burger('fish', drink:true, potato:false)
+buy_burger('チーズ', drink: true, potato: true)
+buy_burger('フィッシュ', drink: true, potato: false)
 
 # クラス
 class クラス名
