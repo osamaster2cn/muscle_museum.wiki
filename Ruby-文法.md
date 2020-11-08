@@ -371,23 +371,22 @@ def メソッド名(キーワード引数1:デフォルト値1, キーワード�
   # メソッドの実装
 end
 
-# キーワード引数を使わない場合
-buy_burger('cheese', true, true)
-buy_burger('fish', true, false)
-
-# キーワード引数を使う場合
-buy_burger('cheese', drink:true, potato:true)
-buy_burger('fish', drink:true, potato:false)
-
-def buy_burger(menu, drink, potato)
+def buy_burger(menu, drink: true , potato: true)
   # ハンバーガーを購入
+　　puts "#{menu}バーガーを買いました"
   if drink
     # ドリンクを購入
+    puts "ドリンクを買いました"
   end
   if potato
     # ポテトを購入
+    puts "ポテトを買いました"
   end
 end
+
+# キーワード引数を使う場合の呼び出し方
+buy_burger('cheese', drink:true, potato:true)
+buy_burger('fish', drink:true, potato:false)
 
 # クラス
 class クラス名
