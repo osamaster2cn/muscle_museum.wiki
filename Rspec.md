@@ -1,7 +1,7 @@
 # コマンド
 ```
 # テストの実行
-bundle exec rspec
+rspec
 ```
 
 # 構文
