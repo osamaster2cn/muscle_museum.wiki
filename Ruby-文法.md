@@ -364,6 +364,31 @@ def hello_world
    'Hello Wolrd'
 end
 
+##############################
+# メソッドのキーワード引数とハッシュ
+##############################
+def メソッド名(キーワード引数1:デフォルト値1, キーワード引数2:デフォルト値2)
+  # メソッドの実装
+end
+
+# キーワード引数を使わない場合
+buy_burger('cheese', true, true)
+buy_burger('fish', true, false)
+
+# キーワード引数を使う場合
+buy_burger('cheese', drink:true, potato:true)
+buy_burger('fish', drink:true, potato:false)
+
+def buy_burger(menu, drink, potato)
+  # ハンバーガーを購入
+  if drink
+    # ドリンクを購入
+  end
+  if potato
+    # ポテトを購入
+  end
+end
+
 # クラス
 class クラス名
     メソッドなどを記述
