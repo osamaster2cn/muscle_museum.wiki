@@ -79,4 +79,17 @@ ails generate mailer UserMailer
 
 * railsのコマンドラインツール
     * https://railsguides.jp/command_line.html
+
+
+# Gemfile：必要となるgemを記述
+# Gemfile.lock：現在使用しているgemのバージョンおよび、特定のgemを使うためにインストールする必要のあるgemの一覧が管理
+
+# Gemfileに更新があれば、未インストールのgemがインストールされ、Gemfile.lockが更新される。
+# 更新がなければGemfile.lockに従ってgemの更新を行う。
+# Gemfile.lockが存在しない場合はGemfileに従ってgemの更新を行い、Gemfile.lockを作成する。
+bundle install
+
+# Gemfileに従ってgemの更新を行い、Gemfile.lockを上書きする。
+# 本番環境ではバージョンのズレやクラッシュが発生する可能性があるので、むやみに実行しない。
+bundle update
 ```
