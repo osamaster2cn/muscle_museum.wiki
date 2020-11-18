@@ -13,7 +13,8 @@ bundle exec spring binstub --all
 
 ## VS Codeの設定
 1. ext install Rubyで最初に出てくる拡張機能のRubyを追加
-2. .vscode/launch.jsonを作成し、rdebug-ideの実行設定を行う
+2. VS Codeのデバッグモードより、構成ファイルを生成。この時Rubyを選択
+  .vscode/launch.jsonが作成されるので、以下のようにrdebug-ideの実行設定を行う
 #### launch.json
 ```
 {
