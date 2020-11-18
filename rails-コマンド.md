@@ -92,4 +92,9 @@ bundle install
 # Gemfileに従ってgemの更新を行い、Gemfile.lockを上書きする。
 # 本番環境ではバージョンのズレやクラッシュが発生する可能性があるので、むやみに実行しない。
 bundle update
+
+# bundle execのエイリアス
+bashを使用している場合
+~./bash.rcにalias be='bundle exec'という記述をする
+bundle exec railsをbe railsと省略して書けて便利。
 ```
