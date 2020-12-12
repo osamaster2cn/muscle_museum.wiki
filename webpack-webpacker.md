@@ -9,6 +9,7 @@
 // JavaScriptやCSSをコンパイルするためのコマンド
 bin/webpack
 // JavaScriptやCSSのソースコードの変更を自動検知して、ブラウザに自動で反映
+// 開発時はこれを立ち上げておかないと、コンパイルに時間がかかり生産性が落ちる
 bin/webpack-dev-server
 ```
 
