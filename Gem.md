@@ -13,3 +13,8 @@
 
 ## ransack(検索機能)
 [ransack](https://github.com/activerecord-hackery/ransack)
+
+## CarrierWave
+[【Rails】CarrierWaveチュートリアル](https://pikawaka.com/rails/carrierwave)
+
+[【Rails】CarrierWave + seedで初期データに画像ファイルを投入する](https://remonote.jp/rails-carrierwave-seed)
