@@ -52,6 +52,9 @@ rails db:migrate VERSION=0
 # seed.rbファイルに定義したデータをDBに作成する
 rails db:seed
 
+# DBのリセット、データ投入を一度に行う
+rails db:reset db:seed
+
 # DBのリセット、マイグレート、データ投入を一度に行う
 rails db:migrate:reset db:seed
 
