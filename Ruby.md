@@ -536,4 +536,36 @@ File.open("./sample.txt", "w") do |file|
   file.puts("2行目のテキストです。")
   file.puts("3行目のテキストです。")
 end
+
+# Mix-in
+```
+# Mix-inとはモジュールをクラスに取り込んで振る舞いを追加する事
+
+# おしゃべり能力
+module Chatting
+  def chat
+    "hello"
+  end
+end
+
+# 泣く能力
+module Weeping
+  def weep
+    "しくしく"
+  end
+end
+
+# 人間クラスにモジュール取り込み
+class Human
+  include Chatting
+  include Weeping
+end
+
+> taro = Human.new
+> taro.chat
+=> "hello"
+> taro.weep
+=> "しくしく"
+```
+
 ```
