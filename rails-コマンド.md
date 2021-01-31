@@ -28,6 +28,9 @@ rails d controller <コントローラ名> <アクション名>
 # database.ymlの設定内容に従ってデータベースを作成する
 rails db:create
 
+# production環境(本番環境)のDB作成コマンド
+RAILS_ENV=production rails db:create db:migrate
+
 # データベースを削除する
 rails db:drop
 
