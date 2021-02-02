@@ -1,6 +1,6 @@
 ### ■ Railsアプリケーションの作成
 ```
-# 最新のver
+# 最新のverで作成
 rails new [アプリケーション名] [オプション]
 
 # verを指定
@@ -95,6 +95,9 @@ bin/rails g model Book title:string describe:text
 # コントローラの雛形作成例
 bin/rails g model controller Books index new create
 
+# メイラーの生成
+bin/rails g mailer UserMailer
+
 # scaffoldの作成
 bin/rails g scaffold Book title:string describe:text
 ```
@@ -168,38 +171,64 @@ bin/rails db:schema
 
 # db:create、db:schema:load、db:seedをまとめて行う
 bin/rails db:setup
-'''
+```
 
-### ■ minitestの実行
+### ■ テストの実行
+```
+# minitestの実行
 bin/rails t
 
 # 指定したファイルのテストだけ実行
 bin/rails test <テストファイル名>
-
-# ミドルウェア一覧の確認
-rails middleware
-
-# メイラーの生成
-rails generate mailer UserMailer
-
-* railsのコマンドラインツール
-    * https://railsguides.jp/command_line.html
-
-
-# Gemfile：必要となるgemを記述
-# Gemfile.lock：現在使用しているgemのバージョンおよび、特定のgemを使うためにインストールする必要のあるgemの一覧が管理
-
-# Gemfileに更新があれば、未インストールのgemがインストールされ、Gemfile.lockが更新される。
-# 更新がなければGemfile.lockに従ってgemの更新を行う。
-# Gemfile.lockが存在しない場合はGemfileに従ってgemの更新を行い、Gemfile.lockを作成する。
-bundle install
-
-# Gemfileに従ってgemの更新を行い、Gemfile.lockを上書きする。
-# 本番環境ではバージョンのズレやクラッシュが発生する可能性があるので、むやみに実行しない。
-bundle update
-
-# bundle execのエイリアス
-bashを使用している場合
-~./bash.rcにalias be='bundle exec'という記述をする
-bundle exec railsをbe railsと省略して書けて便利。
 ```
+
+### ■ Rubyコードの実行
+```
+# Railsアプリケーションの環境で、Rubyコードをファイル実行
+# モデルを利用したバッチ処理などを書いて動かす事ができる
+bin/rails r sample.rb
+
+# 環境を指定して実行
+bin/rails r -e test sample.rb
+
+# コード実行
+bin/rails r -e 'puts Rails.env'
+
+# 環境を指定してコード実行
+bin/rails r -e 'puts Rails.env'  -e test
+```
+
+### ■ Railsの統計値
+```
+# コードに関する統計値を表示
+bin/rails stats
+
+Lines   :Railsアプリケーションのコードの行数
+LOC     :Line Of Codeの略。コメントを除いた行数を表示
+Classes :Railsアプリケーションのクラス数を表示
+Methods :Railsアプリケーションのメソッド数を表示
+M/C     :Methods Per Classの略で、Railsアプリケーションの1つのクラスあたり何個メソッドがあるかを表示
+LOC/M   :LOC Per Methodの略。1つのメソッドあたり、コメント以外の行が何行あるかを表示
+Code LOC:LOCコードのLOC合計を表示
+Test LOC:テストコードのLOC合計を表示
+Code to Test Ratio :コードとテストコードの比率を表示
+```
+
+### ■ ログファイルのクリア
+```
+# ログファイルのクリア
+bin/rails log:clear
+```
+
+### ■ 一時保存ファイルのクリア
+```
+bin/rails tmp:clear
+```
+
+### ■ ミドルウェア一覧の確認
+```
+bin/rails middleware
+```
+
+* 参考リンク railsのコマンドラインツール
+    * https://railsguides.jp/command_line.html
