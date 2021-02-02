@@ -1,20 +1,35 @@
-## Devise(ログイン、新規登録画面など)
+### ■ Gemfileについて
+```
+Gemfile：必要となるgemを記述
+Gemfile.lock：現在使用しているgemのバージョンおよび、特定のgemを使うためにインストールする必要のあるgemの一覧が管理
+
+bundle install
+Gemfileに更新があれば、未インストールのgemがインストールされ、Gemfile.lockが更新される。
+更新がなければGemfile.lockに従ってgemの更新を行う。
+Gemfile.lockが存在しない場合はGemfileに従ってgemの更新を行い、Gemfile.lockを作成する。
+
+bundle update
+# Gemfileに従ってgemの更新を行い、Gemfile.lockを上書きする。
+# 本番環境ではバージョンのズレやクラッシュが発生する可能性があるので、むやみに実行しない。
+```
+
+### ■ Devise(ログイン、新規登録画面など)
 
 [公式ドキュメント](https://github.com/heartcombo/devise#controller-filters-and-helpers)
 
 [Rails deviseで使えるようになるヘルパーメソッド一覧](https://qiita.com/tobita0000/items/866de191635e6d74e392)
 
-## simple_form(シンプルにフォームを実装)
+### ■ simple_form(シンプルにフォームを実装)
 [simple_form](https://github.com/heartcombo/simple_form)
 
-## impressionist(PVカウント)
+### ■ impressionist(PVカウント)
 [impressionist](https://github.com/charlotte-ruby/impressionist)
 [【Rails5】impressionistを使ってページビューのランキングを作る](https://remonote.jp/rails-impressionist-ranking)
 
-## ransack(検索機能)
+### ■ ransack(検索機能)
 [ransack](https://github.com/activerecord-hackery/ransack)
 
-## CarrierWave
+### ■ CarrierWave
 [【Rails】CarrierWaveチュートリアル](https://pikawaka.com/rails/carrierwave)
 
 [【Rails】CarrierWave + seedで初期データに画像ファイルを投入する](https://remonote.jp/rails-carrierwave-seed)
