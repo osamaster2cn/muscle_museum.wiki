@@ -19,6 +19,8 @@ bundle update
 
 [Rails deviseで使えるようになるヘルパーメソッド一覧](https://qiita.com/tobita0000/items/866de191635e6d74e392)
 
+[[Rails5]Deviseのログイン判定](https://yuruli.info/rails5-how-to-get-frequency-of-user-login/)
+
 ### ■ simple_form(シンプルにフォームを実装)
 [simple_form](https://github.com/heartcombo/simple_form)
 
