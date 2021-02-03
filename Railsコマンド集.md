@@ -93,7 +93,7 @@ bin/rails g migration CreateBooks title:string describe:text
 bin/rails g model Book title:string describe:text
 
 # コントローラの雛形作成例
-bin/rails g model controller Books index new create
+bin/rails g controller Books index new create
 
 # メイラーの生成
 bin/rails g mailer UserMailer
