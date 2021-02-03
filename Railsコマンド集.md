@@ -148,8 +148,14 @@ bin/rails db:migrate:down
 # マイグレーションファイルのロールバックの確認ができる
 bin/rails db:migrate:redo
 
+# seed.rbファイルに定義したデータをDBに投入する
+bin/rails db:seed
+
 # データベースを作り直す(データベース削除、作成、マイグレーションファイルの実行)
 bin/rails db:migrate:reset
+
+# DBのリセット、マイグレート、データ投入を一度に行う
+bin/rails db:migrate:reset db:seed
 
 # 適用されているマイグレーションファイルを1つ前の状態に戻す
 bin/rails db:rollback
@@ -159,12 +165,6 @@ bin/rails db:rollback STEP=5
 
 # development環境のデータベーススキーマをtest環境のデータベースに反映
 bin/rails db:test:prepare
-
-# seed.rbファイルに定義したデータをDBに投入する
-bin/rails db:seed
-
-# DBのリセット、マイグレート、データ投入を一度に行う
-bin/rails db:migrate:reset db:seed
 
 # db/schema.rbどおりのスキーマをデータベースに反映します
 bin/rails db:schema
