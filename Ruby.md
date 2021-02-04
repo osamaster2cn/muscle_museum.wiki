@@ -422,6 +422,20 @@ end
 user = User.new
 user.hello
 
+# アクセサメソッド(ゲッター/セッターのメソッド定義が不要になる)
+class User
+  # @nameを読み書きするメソッドが自動的に定義される
+  attr_accessor :name
+  # 読み取り専用
+  attr_reader :name
+  # 書き込み専用
+  attr_writer :name
+
+  def initialize(name)
+    @name = name
+  end
+end
+
 # 継承
 class Word < String             # WordクラスはStringクラスを継承する
 
