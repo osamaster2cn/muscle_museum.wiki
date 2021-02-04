@@ -345,7 +345,7 @@ t1 && f1 #=> false
 !t1 #=> false
 ```
 
-# メソッド/クラス
+# メソッド
 ```
 # メソッド呼び出し
 オブジェクト.メソッド(引数1,引数2,引数3)
@@ -388,9 +388,24 @@ end
 buy_burger('チーズ', drink: true, potato: true)
 buy_burger('フィッシュ', drink: true, potato: false)
 
+# メソッドチェーンの例
+nil.to_s.empty?
+```
+
+# クラス
+```
 # クラス
 class クラス名
-    メソッドなどを記述
+  メソッドなどを記述
+end
+
+class User
+　# initializeメソッドはnewした時に呼び出される(コンストラクタと同様)
+  def initialize(first_name, last_name, age)
+    @first_name = first_name
+    @last_name = last_name
+    @age = age
+  end
 end
 
 # インスタンスの生成
@@ -400,8 +415,6 @@ user = User.new
 # 継承
 class Word < String             # WordクラスはStringクラスを継承する
 
-# メソッドチェーンの例
-nil.to_s.empty?
 ```
 
 # ブロック記法
