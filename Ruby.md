@@ -436,6 +436,41 @@ class User
   end
 end
 
+# クラスメソッドを定義する方法 その1
+class クラス名
+  def self.クラスメソッド
+    # クラスメソッドの処理
+  end
+end
+
+# クラスメソッドを定義する方法 その2
+class クラス名
+  class << self
+    def クラスメソッド
+      # クラスメソッドの処理
+    end
+  end
+end
+
+# クラスメソッドの呼び出し
+クラス名.メソッド名
+
+# クラス定数
+class Product
+  # 定数名(大文字と数字、アンダースコアで構成)
+  DEFAULT_PRICE = 0
+
+  attr_reader :name, :price
+
+  def initialize(name,price = DEFAULT_PRICE)
+    @name = name
+    @price = price
+  end
+end
+
+product = Product.new('A free movie')
+product.price
+
 # 継承
 class Word < String             # WordクラスはStringクラスを継承する
 
