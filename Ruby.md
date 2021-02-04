@@ -399,18 +399,28 @@ class クラス名
   メソッドなどを記述
 end
 
+# インスタンスの生成
+変数 = クラス名.new
+
+# initializeメソッドはnewした時に呼び出される(コンストラクタと同様)
 class User
-　# initializeメソッドはnewした時に呼び出される(コンストラクタと同様)
-  def initialize(first_name, last_name, age)
-    @first_name = first_name
-    @last_name = last_name
-    @age = age
+  def initialize
+    puts 'initialized'
   end
 end
 
-# インスタンスの生成
-変数 = クラス名.new
+User.new
+#=>initialized
+
+# インスタンスメソッドの定義と呼び出し
+class User
+  def hello
+    "Hello!"
+  end
+end
+
 user = User.new
+user.hello
 
 # 継承
 class Word < String             # WordクラスはStringクラスを継承する
