@@ -474,6 +474,118 @@ product.price
 # 継承
 class Word < String             # WordクラスはStringクラスを継承する
 
+# スーパークラスの同盟メソッドの呼び出し
+class Product
+  attr_reader :name, :price
+
+  def initialize(name, price)
+    @name = name
+    @price = price
+  end
+end
+
+class DVD < Product
+  attr_reader :running_time
+
+  def initialize(name, price, running_time)
+    # スーパークラスのinitializeメソッドを呼び出す
+    super(name, price)
+    @running_time = running_time
+  end
+end
+```
+
+# アクセス修飾子
+```
+#############################################
+# public => デフォルト。クラス外から自由に呼び出せる。
+#############################################
+class User
+  def hello
+    'Hello!'
+  end
+end
+
+user = User.new
+user.hello #=> Hello!
+
+#############################################
+# protected => そのメソッドを定義したクラス自身と、サブクラスのインスタンスメソッドからレシーバ付きで呼び出せる
+# 外部には公開したくないが、同じクラスやサブクラスの中であればレシーバ付きで呼び出せるようにする時に使用
+#############################################
+
+class User
+  
+  # weightは外部に公開しない
+  attr_reader :name
+
+  def initialize(name, weight)
+    @name = name
+    @weight = weight
+  end
+
+  # 自分がother_userより重い場合はtrue
+  def heavier_than?(other_user)
+    other_user.weight < @weight
+  end
+
+  # protectedメソッドなので同じクラスかサブクラスであればレシーバ付きで呼び出せる
+  protected
+    def weight
+      @weight
+    end
+end
+
+alice = User.new('Alice', 50) #=> false
+bob = User.new('Bob', 60)     #=> true
+
+# クラスの外ではweightは呼び出せない
+alice.heavier_than?(bob) #=>NoMethodError: protected method `weight' called for #<User:0x007fb3f485b920 @name="Alice", @weight=50>
+
+#############################################
+# private => クラス外からは呼び出せず、クラス内部でのみ使えるメソッド。
+# 厳密に言うと、レシーバを指定して呼び出す事が出来ないメソッド
+#############################################
+class User
+  private
+  def hello
+    'Hello!'
+  end
+end
+
+user = User.new
+user.hello #=> NoMethodError: private method `hello' called for #<User:0x007fc9ef130400>
+
+# privateはサブクラスからも呼び出せる
+class Product
+
+  private
+  def name
+    'A great movie'
+  end
+end
+
+class DVD < Product
+  def to_s
+    # nameはスーパークラスのprivateメソッド
+    "name: #{name}"
+  end
+end
+
+dvd = DVD.new
+dvd.to_s #=> "name: A great movie"
+
+# privateになるのはインスタンスメソッドだけで、クラスメソッドはprivateにならない
+class User
+  private
+
+  def self.hello
+    'Hello!'
+  end
+end
+
+User.hello #==> "Hello!"
+
 ```
 
 # ブロック記法
