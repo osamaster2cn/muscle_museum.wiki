@@ -196,6 +196,9 @@ currencies.delete('italy')
 currencies.each do |key, value|
   puts "#{key} : #{value}"
 end
+
+# ハッシュ及び各要素の凍結
+SOME_NAMES = ['Foo','Bar','Baz'].map(&:freeze).freeze
 ```
 
 # シンボル
@@ -470,6 +473,9 @@ end
 
 product = Product.new('A free movie')
 product.price
+
+# クラスの外部から定数を参照
+Product::DEFAULT_PRICE #=> 0
 
 # 継承
 class Word < String             # WordクラスはStringクラスを継承する
