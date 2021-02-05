@@ -728,35 +728,79 @@ File.open("./sample.txt", "w") do |file|
 end
 ```
 
-# Mix-in
+# モジュール
 ```
-# Mix-inとはモジュールをクラスに取り込んで振る舞いを追加する事
+# モジュールの用途
+・ 継承を使わずにインスタンスメソッドを追加する。もしくは上書きする。(ミックスイン)
+・ 複数のクラスに対して共通の特異メソッド(クラスメソッド)を追加する(ミックスイン)
+・ クラス名や定数名の衝突を防ぐために名前空間を作る。
+・ 関数的メソッドを定義する
+・ シングルトンオブジェクトのように扱って設定値などを保存する
 
-# おしゃべり能力
-module Chatting
-  def chat
-    "hello"
+# モジュールの定義
+module モジュール名
+  # モジュールの定義(メソッドや定数など)
+end
+
+module Greeter
+  def hello
+    'hello'
   end
 end
 
-# 泣く能力
-module Weeping
-  def weep
-    "しくしく"
+########################################
+# モジュールのincludeして機能を追加(追加機能はクラスのインスタンスメソッドとなる)
+########################################
+module Loggable
+  def log(text)
+    puts "[LOG] #{text}"
   end
 end
 
-# 人間クラスにモジュール取り込み
-class Human
-  include Chatting
-  include Weeping
+class Product
+  include Loggable
+
+  def title
+    log 'title is called'
+    'A great movie'
+  end
 end
 
-> taro = Human.new
-> taro.chat
-=> "hello"
-> taro.weep
-=> "しくしく"
+class User
+  include Loggable
+
+  def name
+    log 'name is called'
+    'Alice'
+  end
+end
+
+product = Product.new
+product.title
+# [LOG] title is called
+# => "A great movie"
+
+user = User.new
+user.name
+# [LOG] name is called
+# => "Alice"
+
+########################################
+# モジュールのexxtendして機能を追加(追加機能はクラスの特異(クラス)メソッドとなる)
+########################################
+class Product
+  extend Loggable
+
+  def self.create_products(names)
+    log 'create_products is called'
+  end
+end
+
+# クラスメソッド経由でlogメソッドが呼び出される
+Product.create_products([])
+
+# Productクラスのクラスメソッドとして直接呼び出す事も可能
+Product.log('Hello')
 ```
 
 # 正規表現
