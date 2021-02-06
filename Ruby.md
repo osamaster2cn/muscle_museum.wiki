@@ -1100,3 +1100,23 @@ add_lambda.call(10)
 add_lambda.call(10, 20, 30)
 #=> ArgumentError: wrong number of arguments (given 3, expected 2)
 ```
+
+# デバッグ
+```
+# byebugのインストール
+gem install byebug
+
+# この行を定義した以降がデバッグされる
+require 'byebug'
+byebug
+
+# Byebugコマンド
+eval + (式) 変数の値やメソッドの戻り値を表示する
+s ステップイン
+n ステップオーバー
+fin ステップアウト
+c 処理再開
+help 使用可能コマンドと説明の表示
+q Byebug終了
+
+```
