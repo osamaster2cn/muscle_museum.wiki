@@ -1008,3 +1008,95 @@ when /^\d+-\d+-\d+$/
   puts '電話番号です'
 end
 ```
+
+# yield / Proc
+```
+####################################
+# yield => メソッド時に渡されたブロックの処理を呼び出す
+####################################
+def greeting
+  puts 'おはよう'
+  # ここでブロックの処理を呼び出す
+  yield
+  puts 'こんばんは'
+end
+
+greeting do
+  puts 'こんにちは'
+end
+#=> おはよう
+#   こんにちは
+#   こんばんは
+
+####################################
+# ブロックが渡されたかどうかを判断する場合はblock_given?メソッドを使用
+####################################
+def greeting
+  puts 'おはよう'
+  # ブロックが渡された場合のみyieldを呼び出す
+  if block_given?
+    yield
+  end
+  puts 'こんばんは'
+end
+
+greeting
+#=> おはよう
+#   こんばんは
+
+greeting do
+  puts 'こんにちは'
+end
+#=> おはよう
+#   こんにちは
+#   こんばんは
+
+####################################
+# Proc => ブロックをオブジェクト化するためのクラス
+####################################
+# "Hello!"という文字列を返すProcオブジェクトを作成する
+hello_proc = Proc.new do
+  'Hello!'
+end
+
+# do ... endのかわりに{}を使ってもよい
+hello_proc = Proc.new { 'Hello!' }
+
+# Procオブジェクトを実行する（文字列が返る）
+hello_proc.call #=> "Hello!"
+
+####################################
+# ブロックの代わりにProcオブジェクトをメソッドの引数に渡す
+####################################
+def greeting(&block)
+  puts 'おはよう'
+  text = block.call('こんにちは')
+  puts text
+  puts 'こんばんは'
+end
+
+# Procオブジェクトを作成し、それをブロックの代わりとしてgreetingメソッドに渡す
+repeat_proc = proc { |text| text * 2 }
+greeting(&repeat_proc)
+#=> おはよう
+#   こんにちはこんにちは
+#   こんばんは
+
+####################################
+# Proc.newとラムダの違い
+####################################
+# Proc.newの場合
+# 引数がnilでも加算できるようにto_iメソッドを使う
+add_proc = Proc.new { |a, b| a.to_i + b.to_i }
+# Proc.newは引数が1つまたは3つでも呼び出しが可能
+add_proc.call(10)          #=> 10
+add_proc.call(10, 20, 100) #=> 30
+
+# ラムダの場合
+add_lambda = ->(a, b) { a.to_i + b.to_i }
+# ラムダは個数について厳密なので、引数2個でなければエラーになる
+add_lambda.call(10)
+#=> ArgumentError: wrong number of arguments (given 1, expected 2)
+add_lambda.call(10, 20, 30)
+#=> ArgumentError: wrong number of arguments (given 3, expected 2)
+```
