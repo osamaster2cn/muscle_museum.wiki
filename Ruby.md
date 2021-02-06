@@ -619,13 +619,119 @@ puts sum #=> 10
 
 # 例外処理
 ```
+###############################
+# 基本構文
+###############################
 begin
-  File.open("case.rb", encoding: "utf-8") do |f|
-    print f.gets
-  end
-rescue => e
-  warn "#{e.class} / #{e.message}"
+  # 例外が起きうる処理
+rescue => 例外オブジェクトを格納する変数
+  # 例外が発生した場合の処理
+ensure
+  # 例外の有無関わらず実行する処理
 end
+
+###############################
+# 例外オブジェクトから情報を取得したい時の構文
+###############################
+begin
+  1 / 0
+rescue => e
+  puts "エラークラス: #{e.class}"
+  puts "エラーメッセージ: #{e.message}"
+  puts "バックトレース -----"
+  puts e.backtrace
+  puts "-----"
+end
+
+###############################
+# クラスを指定して、補足する例外を限定
+###############################
+begin
+  # 例外が起きうる処理
+rescue 補足したい例外のクラス
+  # 例外が発生した場合の処理
+end
+
+begin
+  1 / 0
+rescue ZeroDivisionError
+  puts "0で除算しました"
+end
+#=> 0で除算しました
+
+###############################
+# 例外発生時に処理をやり直すretry
+###############################
+begin
+  # 例外が起きうる処理
+rescue
+  retry # 処理をやりなおす
+end
+
+# 無限ループを防ぐためretryの回数は制限する
+retry_count = 0
+begin
+  puts '処理を開始します。'
+  # わざと例外を発生させる
+  1 / 0
+rescue
+  retry_count += 1
+  if retry_count <= 3
+    puts "retryします。（#{retry_count}回目）"
+    retry
+  else
+    puts 'retryに失敗しました。'
+  end
+end
+#=> 処理を開始します。
+#   retryします。（1回目）
+#   処理を開始します。
+#   retryします。（2回目）
+#   処理を開始します。
+#   retryします。（3回目）
+#   処理を開始します。
+#   retryに失敗しました。
+
+###############################
+# 意図的に例外を発生させるraise
+###############################
+def currency_of(country)
+  case country
+  when :japan
+    'yen'
+  when :us
+    'dollar'
+  when :india
+    'rupee'
+  else
+    # 意図的に例外を発生させる
+    raise "無効な国名です。#{country}"
+  end
+end
+
+currency_of(:japan) #=> "yen"
+currency_of(:italy) #=> RuntimeError: 無効な国名です。italy
+###############################
+# ファイル書き込み処理のサンプル
+###############################
+# 書き込みモードでファイルを開く
+file = File.open('some.txt', 'w')
+
+begin
+  # ファイルに文字列を書き込む
+  file << 'Hello'
+ensure
+  # 例外の有無にかかわらず必ずファイルをクローズする
+  file.close
+end
+
+# ブロック付きでオープンすると、メソッドの実行後に自動的にクローズされる
+# ファイル処理のように「使用したら必ずリソースを解放する」という処理は、Rubyではブロック付きのメソッドを使うことで自動的に処理できるケースが多い。
+# ensureを使用する前にブロック付で処理できないかAPIドキュメントで確認する。
+File.open('some.txt', 'w') do |file|
+  file << 'Hello'
+end
+
 ```
 
 # バックスラッシュ記法(エスケープシーケンス)
