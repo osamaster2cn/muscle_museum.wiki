@@ -1,3 +1,12 @@
+### ■ GemFileの検索方法
+```
+# リモートリポジトリから Gem ライブラリを検索する.
+gem search -r [文字列]
+
+# ^ と $ を用いることで完全一致検索ができます
+gem search -r ^rails$
+```
+
 ### ■ Gemfileについて
 ```
 Gemfile：必要となるgemを記述
