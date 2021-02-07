@@ -1101,6 +1101,123 @@ add_lambda.call(10, 20, 30)
 #=> ArgumentError: wrong number of arguments (given 3, expected 2)
 ```
 
+# 日付・時刻
+```
+# Timeクラスで日時を表すオブジェクトを作成する
+# requireなしで手軽に使える。サマータイム、閏年が扱える。2038年問題解決済。
+time = Time.new(2017, 1, 31, 23, 30, 59) #=> 2017-01-31 23:30:59 +0900
+
+# dateライブラリをrequireするとDateクラスとDateTimeクラスが使えるようになる
+require 'date'
+
+# Dateクラスで日付を表すオブジェクトを作成する
+date = Date.new(2017, 1, 31) #=> #<Date: 2017-01-31 ((2457785j,0s,0n),+0s,2299161j)>
+
+# DateTimeクラスで日時を表すオブジェクトを作成する
+date_time = DateTime.new(2017, 1, 31, 23, 30, 59)
+#=> #<DateTime: 2017-01-31T23:30:59+00:00 ((2457785j,84659s,0n),+0s,2299161j)>
+```
+
+# ファイル・ディレクトリ
+```
+# カレントディレクトリに"secret.txt"が存在するか？
+File.exists?('./secret.txt')
+
+# カレントディレクトリに"secret_folder"が存在するか？
+Dir.exists?('./secret_folder')
+
+###################################
+# FileUtilsは基本的なファイル操作をあつめたモジュール
+###################################
+require 'fileutils'
+
+# libディレクトリのhello_world.txtをhello_world.rbに移動（リネーム）する
+FileUtils.mv('./lib/hello_world.txt', './lib/hello_world.rb')
+
+###################################
+# PathNameはパス名をオブジェクト指向らしく扱うクラス
+###################################
+require 'pathname'
+
+# カレントディレクトリ配下にあるlibディレクトリを表すオブジェクトを作る
+lib = Pathname.new('./lib')
+
+# ファイルか？
+lib.file?      #=> false
+
+# ディレクトリか？
+lib.directory? #=> true
+
+# libディレクトリ配下にあるsample.txtへのパス文字列を作る
+# （区切り文字のスラッシュは自動的に付与される）
+lib.join('sample.txt').to_s #=> "./lib/sample.txt"
+```
+
+# CSV・JSON・YAML
+```
+##############
+# CSV
+##############
+require 'csv'
+
+# CSVファイルの出力
+CSV.open('./lib/sample.csv', 'w') do |csv|
+  # ヘッダ行を出力する
+  csv << ['Name', 'Email', 'Age']
+  # 明細行を出力する
+  csv << ['Alice', 'alice@example.com', 20]
+end
+
+# タブ区切りのCSV(TSV)ファイルを読み込む
+CSV.foreach('./lib/sample.tsv', col_sep: "\t") do |row|
+  # 各行について、1列目から3列目の値をターミナルに表示する
+  puts "1: #{row[0]}, 2: #{row[1]}, 3: #{row[2]}"
+end
+
+##############
+# JSON
+##############
+# jsonライブラリをrequireすると配列やハッシュでto_jsonメソッドが使えるようになる
+require 'json'
+
+user = { name: 'Alice', email: 'alice@example.com', age: 20 }
+
+# ハッシュをJSON形式の文字列に変換する（Rubyのハッシュに似ているがこれはJSON形式）
+user_json = user.to_json
+puts user_json #=> {"name":"Alice","email":"alice@example.com","age":20}
+
+# JSON文字列をパースしてハッシュに変換する（キーはシンボルではなく文字列になる）
+JSON.parse(user_json) #=> {"name"=>"Alice", "email"=>"alice@example.com", "age"=>20}
+
+##############
+# YAML
+##############
+require 'yaml'
+
+# YAML形式のテキストデータを用意する
+yaml = <<TEXT
+alice:
+  name: 'Alice'
+  email: 'alice@example.com'
+  age: 20
+TEXT
+
+# YAMLテキストをパースしてハッシュに変換する
+users = YAML.load(yaml) #=> {"alice"=>{"name"=>"Alice", "email"=>"alice@example.com", "age"=>20}}
+
+# ハッシュに新しい要素を追加する
+users['alice']['gender'] = :female
+
+# ハッシュからYAMLテキストに変換する
+puts YAML.dump(users)
+#=> ---
+#   alice:
+#     name: Alice
+#     email: alice@example.com
+#     age: 20
+#     gender: :female
+```
+
 # デバッグ
 ```
 # byebugのインストール
