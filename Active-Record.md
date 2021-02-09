@@ -1,11 +1,15 @@
 [Active Record クエリインターフェイス](https://railsguides.jp/active_record_querying.html)
 
-* 指定されたidのユーザを取得
+### よく使用する構文
 ```
+# 指定したIDのユーザを取得する
 @user = User.find(params[:id])
+
+# 指定したテーブルの全レコードを消去する
+User.destroy_all
 ```
 
-* ユーザに紐づく画像一覧を取得
+### ユーザに紐づく画像一覧を取得
 ```
 # User.rb
 class User < ApplicationRecord
@@ -15,7 +19,7 @@ class User < ApplicationRecord
 end
 ```
 ```
-# Image.rb
+### Image.rb
 class Image < ApplicationRecord
   belongs_to :user
   validates :user_id, presence: true
@@ -24,12 +28,12 @@ class Image < ApplicationRecord
 end
 ```
 ```
-# user_controller.rb
+### user_controller.rb
 @user = User.find(params[:id])
 @image = @user.images
 ```
 
-* 生SQLの書き方例
+### 生SQLの書き方例
 ```
   def show
     # ユーザに紐づく画像一覧を取得
