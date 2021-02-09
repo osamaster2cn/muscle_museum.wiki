@@ -1,4 +1,4 @@
-### ■ GemFileの検索方法
+### GemFileの検索方法
 ```
 # リモートリポジトリから Gem ライブラリを検索する.
 gem search -r [文字列]
@@ -7,7 +7,7 @@ gem search -r [文字列]
 gem search -r ^rails$
 ```
 
-### ■ Gemfileについて
+### Gemfileについて
 ```
 Gemfile：必要となるgemを記述
 Gemfile.lock：現在使用しているgemのバージョンおよび、特定のgemを使うためにインストールする必要のあるgemの一覧が管理
@@ -22,7 +22,7 @@ bundle update
 # 本番環境ではバージョンのズレやクラッシュが発生する可能性があるので、むやみに実行しない。
 ```
 
-### ■ Devise(ログイン、新規登録画面など)
+### Devise(ログイン、新規登録画面など)
 
 [公式ドキュメント](https://github.com/heartcombo/devise#controller-filters-and-helpers)
 
@@ -30,17 +30,20 @@ bundle update
 
 [[Rails5]Deviseのログイン判定](https://yuruli.info/rails5-how-to-get-frequency-of-user-login/)
 
-### ■ simple_form(シンプルにフォームを実装)
+### simple_form(シンプルにフォームを実装)
 [simple_form](https://github.com/heartcombo/simple_form)
 
-### ■ impressionist(PVカウント)
+### impressionist(PVカウント)
 [impressionist](https://github.com/charlotte-ruby/impressionist)
 [【Rails5】impressionistを使ってページビューのランキングを作る](https://remonote.jp/rails-impressionist-ranking)
 
-### ■ ransack(検索機能)
+### ransack(検索機能)
 [ransack](https://github.com/activerecord-hackery/ransack)
 
-### ■ CarrierWave
+### CarrierWave
 [【Rails】CarrierWaveチュートリアル](https://pikawaka.com/rails/carrierwave)
 
 [【Rails】CarrierWave + seedで初期データに画像ファイルを投入する](https://remonote.jp/rails-carrierwave-seed)
+
+### pry-rails(デバッグツール)
+[【Rails】Pryについて徹底解説！](https://pikawaka.com/rails/pry)
