@@ -1,7 +1,7 @@
 * インストール/設定
 ```
 —- PostgreSQLのインストール(Mac)
- brew install postgresql
+brew install postgresql
 
 —- PostgreSQLのアップグレード(Mac)
 brew upgrade postgresql
