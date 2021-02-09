@@ -542,11 +542,14 @@ class User
     end
 end
 
-alice = User.new('Alice', 50) #=> false
-bob = User.new('Bob', 60)     #=> true
+alice = User.new('Alice', 50) 
+bob = User.new('Bob', 60)
+
+alice.heavier_than?(bob) #=> false
+bob.heavier_than?(alice) #=> true
 
 # クラスの外ではweightは呼び出せない
-alice.heavier_than?(bob) #=>NoMethodError: protected method `weight' called for #<User:0x007fb3f485b920 @name="Alice", @weight=50>
+alice.weight #=>NoMethodError: protected method `weight' called for #<User:0x007fb3f485b920 @name="Alice", @weight=50>
 
 #############################################
 # private => クラス外からは呼び出せず、クラス内部でのみ使えるメソッド。
