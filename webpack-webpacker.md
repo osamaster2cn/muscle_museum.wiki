@@ -13,7 +13,7 @@ bin/webpack
 bin/webpack-dev-server
 ```
 
-- 参考リンク集
+# 参考リンク集
 
 * 公式
    * [webpacker](https://github.com/rails/webpacker)
@@ -30,3 +30,6 @@ bin/webpack-dev-server
    * [webpacker でページごとにスタイルを分ける](https://cloudpack.media/51718)
 
    * [Webpackerを使ったRailsでのJavaScript開発](https://techlife.cookpad.com/entry/2017/03/27/161706)
+
+* Favicon設定
+  * [【Rails】Webpacker管理下のアイコン画像をFaviconに設定する方法](https://www.autovice.jp/articles/98)
