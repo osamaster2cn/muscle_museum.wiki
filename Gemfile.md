@@ -30,6 +30,8 @@ bundle update
 
 [[Rails5]Deviseのログイン判定](https://yuruli.info/rails5-how-to-get-frequency-of-user-login/)
 
+[RubyonRails:deviseのエラーメッセージをカスタマイズする方法](https://madogiwa0124.hatenablog.com/entry/2017/06/10/103842)
+
 ### simple_form(シンプルにフォームを実装)
 [simple_form](https://github.com/heartcombo/simple_form)
 
