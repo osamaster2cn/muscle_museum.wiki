@@ -26,6 +26,7 @@ bin/webpack-dev-server
 
 * webpack / webpackerの違いについて
     * [webpack学習の基本のき](https://www.fundely.co.jp/blog/tech/2020/01/22/180037/)
+    * [Rails6でJavaScriptを使う方法](https://qiita.com/shuhei_takada/items/99c616029e75af8f3fc0)
 
 * ディレクトリ構成
    * [webpacker でページごとにスタイルを分ける](https://cloudpack.media/51718)
