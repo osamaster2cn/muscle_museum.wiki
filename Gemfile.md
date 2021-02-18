@@ -24,7 +24,7 @@ bundle update
 
 ### Devise(ログイン、新規登録画面など)
 
-[公式ドキュメント](https://github.com/heartcombo/devise#controller-filters-and-helpers)
+[公式ドキュメント](https://github.com/heartcombo/devise)
 
 [Rails deviseで使えるようになるヘルパーメソッド一覧](https://qiita.com/tobita0000/items/866de191635e6d74e392)
 
