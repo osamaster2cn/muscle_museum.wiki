@@ -47,5 +47,7 @@ bundle update
 
 [【Rails】CarrierWave + seedで初期データに画像ファイルを投入する](https://remonote.jp/rails-carrierwave-seed)
 
+[テストで使うダミー画像ファイル生成方法](https://www.wakuwakubank.com/posts/400-mac-dummy-image/)
+
 ### pry-rails(デバッグツール)
 [【Rails】Pryについて徹底解説！](https://pikawaka.com/rails/pry)
