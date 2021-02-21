@@ -1,4 +1,4 @@
-### ■ Railsアプリケーションの作成
+###  Railsアプリケーションの作成
 ```
 # 最新のverで作成
 rails new [アプリケーション名] [オプション]
@@ -10,7 +10,7 @@ rails _5.1.6_new [アプリケーション名]
 rails new [アプリケーション名] -d postgresql
 ```
 
-### ■ Railsコマンドのオプション
+###  Railsコマンドのオプション
 ```
 # Railsコマンドのヘルプ
 bin/rails -h
@@ -25,13 +25,13 @@ bin/rails -AT
 bin/rails -v
 ```
 
-### ■ Railsコマンドのヘルプ
+###  Railsコマンドのヘルプ
 ```
 # Railsコマンドのヘルプ
 bin/rails [コマンド] -h
 ```
 
-### ■ Railsサーバの起動/停止
+###  Railsサーバの起動/停止
 ```
 # Railsサーバの起動(停止はCrtl+C)
 bin/rails s
@@ -47,7 +47,7 @@ $ kill -9 PID
 $ kill -9 <出てきたプロセス番号>
 ```
 
-### ■ Railsコンソール(Railsアプリケーションを対話的に操作することができるツール)の起動
+###  Railsコンソール(Railsアプリケーションを対話的に操作することができるツール)の起動
 ```
 # Railsコンソールの起動
 bin/rails c
@@ -60,7 +60,7 @@ bin/rails c -e staging
 bin/rails c -s
 ```
 
-### ■ データベースのコンソール起動
+###  データベースのコンソール起動
 ```
 # Railsアプリケーションが使用するデータベースのコンソールを開く
 bin/rails db
@@ -69,7 +69,7 @@ bin/rails db
 bin/rails db -e test
 ```
 
-### ■ Railsのルーティング
+###  Railsのルーティング
 ```
 # ルーティングの確認
 bin/rails routes
@@ -81,7 +81,7 @@ bin/rails routes -g [文字列]
 bin/rails routes -c [文字列]
 ```
 
-### ■ Railsアプリケーションの雛形作成
+###  Railsアプリケーションの雛形作成
 ```
 # モデル、コントローラ、マイグレーションファイルの雛形作成
 bin/rails g [対象の雛形] [引数]
@@ -102,7 +102,7 @@ bin/rails g mailer UserMailer
 bin/rails g scaffold Book title:string describe:text
 ```
 
-### ■ Railsアプリケーションの雛形削除
+###  Railsアプリケーションの雛形削除
 ```
 # 対象のパーツとそれに紐づくファイルの削除
 # 誤ってgenerateした場合はgをdに変更するだけでOK
@@ -121,7 +121,7 @@ bin/rails d controller Books
 bin/rails d scaffold Books
 ```
 
-### ■ Railsアプリケーションのデータベース操作
+###  Railsアプリケーションのデータベース操作
 ```
 # データベースを作成する(database.ymlの設定内容に従う)
 bin/rails db:create
@@ -173,7 +173,7 @@ bin/rails db:schema
 bin/rails db:setup
 ```
 
-### ■ テストの実行
+###  テストの実行
 ```
 # minitestの実行
 bin/rails t
@@ -182,7 +182,7 @@ bin/rails t
 bin/rails test <テストファイル名>
 ```
 
-### ■ Rubyコードの実行
+###  Rubyコードの実行
 ```
 # Railsアプリケーションの環境で、Rubyコードをファイル実行
 # モデルを利用したバッチ処理などを書いて動かす事ができる
@@ -198,7 +198,7 @@ bin/rails r -e 'puts Rails.env'
 bin/rails r -e 'puts Rails.env'  -e test
 ```
 
-### ■ Railsの統計値
+###  Railsの統計値
 ```
 # コードに関する統計値を表示
 bin/rails stats
@@ -214,18 +214,18 @@ Test LOC:テストコードのLOC合計を表示
 Code to Test Ratio :コードとテストコードの比率を表示
 ```
 
-### ■ ログファイルのクリア
+###  ログファイルのクリア
 ```
 # ログファイルのクリア
 bin/rails log:clear
 ```
 
-### ■ 一時保存ファイルのクリア
+###  一時保存ファイルのクリア
 ```
 bin/rails tmp:clear
 ```
 
-### ■ ミドルウェア一覧の確認
+###  ミドルウェア一覧の確認
 ```
 bin/rails middleware
 ```
