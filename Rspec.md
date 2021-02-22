@@ -5,6 +5,9 @@ bundle exec rspec
 
 # モデルspecの生成
 bin/rails g rspec:model モデル名
+
+# factoriesの生成
+bin/rails g factory_bot:model モデル名
 ```
 
 # 構文
@@ -18,6 +21,28 @@ RSpec.describe '四則演算' do
     expect(1 + 1).to eq 2
   end
 end
+
+# FactoryBot
+
+FactoryBot.create(:user, email: "aaron@example.com")
+
+FactoryBot.create
+user = FactoryBot.build(:user, email: "aaron@example.com")
+
+
+```
+# 設定
+```
+# 必要なGem
+group :development, :test do
+  gem 'rspec-rails' # Rspec
+  gem 'spring-commands-rspec' # テストの起動を高速化
+  gem 'factory_bot_rails' # テストデータの作成
+end
+
+# .rspecファイル
+--require spec_helper
+--format documentation
 
 ```
 
