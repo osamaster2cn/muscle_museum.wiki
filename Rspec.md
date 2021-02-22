@@ -2,6 +2,9 @@
 ```
 # テストの実行
 bundle exec rspec
+
+# モデルspecの生成
+bin/rails g rspec:model モデル名
 ```
 
 # 構文
