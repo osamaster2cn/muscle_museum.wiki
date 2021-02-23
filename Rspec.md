@@ -23,10 +23,10 @@ RSpec.describe '四則演算' do
 end
 
 # FactoryBot
-
+# FactoryBot.create => テスト用データベースにオブジェクトを永続化(DBに保存)
 FactoryBot.create(:user, email: "aaron@example.com")
 
-FactoryBot.create
+# FactoryBot.build => テスト用オブジェクトをメモリ内に保存(DBに保存されない)
 user = FactoryBot.build(:user, email: "aaron@example.com")
 
 
