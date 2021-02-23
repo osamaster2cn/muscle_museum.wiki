@@ -6,6 +6,9 @@ bundle exec rspec
 # モデルspecの生成
 bin/rails g rspec:model モデル名
 
+# コントローラspecの生成
+bin/rails g rspec:controller コントローラ名
+
 # factoriesの生成
 bin/rails g factory_bot:model モデル名
 ```
