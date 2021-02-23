@@ -38,6 +38,7 @@ group :development, :test do
   gem 'rspec-rails' # Rspec
   gem 'spring-commands-rspec' # テストの起動を高速化
   gem 'factory_bot_rails' # テストデータの作成
+  gem 'database_cleaner-active_record' # テストデータの削除
 end
 
 # .rspecファイル
