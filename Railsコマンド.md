@@ -55,6 +55,7 @@ bin/rails c
 # 環境を指定して起動
 bin/rails c -e development
 bin/rails c -e staging
+bin/rails c -e test
 
 # データベースを変更せずに起動
 bin/rails c -s
