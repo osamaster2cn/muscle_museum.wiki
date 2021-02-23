@@ -26,6 +26,9 @@ end
 # FactoryBot.create => テスト用データベースにオブジェクトを永続化(DBに保存)
 FactoryBot.create(:user, email: "aaron@example.com")
 
+# 画像データはcreateで作成してDBに保存しないと反映されない。
+FactoryBot.create(:user, profile_photo: profile_photo) 
+
 # FactoryBot.build => テスト用オブジェクトをメモリ内に保存(DBに保存されない)
 user = FactoryBot.build(:user, email: "aaron@example.com")
 
