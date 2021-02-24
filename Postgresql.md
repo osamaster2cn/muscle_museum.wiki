@@ -24,6 +24,9 @@ sudo brew services start postgresql
 —- PostgreSQLの停止
 sudo brew services stop postgresql
 
+—- PostgreSQLの再起動
+sudo brew restart stop postgresql
+
 -- 動作確認
 psql postgres
 
