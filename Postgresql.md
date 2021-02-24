@@ -19,13 +19,10 @@ psql --version
 * 起動
 ```
 —- PostgreSQLの起動
-sudo brew services start postgresql
+pg_ctl -l logfile start
 
 —- PostgreSQLの停止
-sudo brew services stop postgresql
-
-—- PostgreSQLの再起動
-sudo brew restart stop postgresql
+pg_ctl stop -s -m fast
 
 -- 動作確認
 psql postgres
