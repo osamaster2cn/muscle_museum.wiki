@@ -8,6 +8,10 @@ rails _5.1.6_new [アプリケーション名]
 
 # データベースを指定
 rails new [アプリケーション名] -d postgresql
+
+# Rails Composerを使用して作成
+rails new [アプリケーション名] -m https://raw.github.com/RailsApps/rails-composer/master/composer.rb
+
 ```
 
 ###  Railsコマンドのオプション
