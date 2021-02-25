@@ -101,6 +101,8 @@ group :development, :test do
   # テスト失敗時に生成するHTMLを自動で開く。システムspecで使用。
   # ※ テストコードに save_and_open_page を埋め込む必要有
   gem 'launchy'
+  # テストを実行するブラウザ
+  gem 'webdrivers
 end
 
 # .rspecファイル
