@@ -113,6 +113,7 @@ end
 
 # 参考リンク
 RspecでJavascriptのテストを実施する時
+
 [初心者大歓迎！RSpec 3でドラッグアンドドロップ機能をテストする方法(スクリーンキャスト付き)](https://qiita.com/jnchito/items/bdd80c1085fa082e7d7a#1-3)
 
 # メモ
