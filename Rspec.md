@@ -9,6 +9,9 @@ bin/rails g rspec:model モデル名
 # コントローラspecの生成
 bin/rails g rspec:controller コントローラ名
 
+# フィーチャーspecの生成(古)
+bin/rails g rspec:feature フィーチャー名
+
 # factoriesの生成
 bin/rails g factory_bot:model モデル名
 ```
@@ -24,8 +27,10 @@ RSpec.describe '四則演算' do
     expect(1 + 1).to eq 2
   end
 end
+```
 
 # FactoryBot
+```
 # FactoryBot.create => テスト用データベースにオブジェクトを永続化(DBに保存)
 FactoryBot.create(:user, email: "aaron@example.com")
 
@@ -34,9 +39,51 @@ FactoryBot.create(:user, profile_photo: profile_photo)
 
 # FactoryBot.build => テスト用オブジェクトをメモリ内に保存(DBに保存されない)
 user = FactoryBot.build(:user, email: "aaron@example.com")
-
-
 ```
+
+# Capybara
+```
+# 全種類のHTML要素を扱う
+scenario "works with all kinds of HTML elements" do
+
+  user = FactoryBot.create(:user)
+
+  # ページを開く
+  visit "/fake/page"
+  # リンクまたはボタンのラベルをクリックする
+  click_on "A link or button label"
+  # チェックボックスのラベルをチェックする
+  check "A checkbox label"
+  # チェックボックスのラベルのチェックを外す
+  uncheck "A checkbox label"
+  # ラジオボタンのラベルを選択する
+  choose "A radio button label"
+  # セレクトメニューからオプションを選択する
+  select "An option", from: "A select menu"
+  # ファイルアップロードのラベルでファイルを添付する
+  attach_file "A file upload label", "/some/file/in/my/test/suite.gif"
+
+  # リンクボタンをクリックする
+  click_link "ログインする"
+
+  # フォームに入力する
+  fill_in "メールアドレス", with: user.email
+　fill_in "パスワード", with: user.password
+ 
+  # ボタンをクリックして、入力値を処理 
+  click_button "ログイン"
+
+  # 指定したコンテンツ内容に一致する文字列が存在することを検証する
+  expect(page).to have_content "ログインに成功しました"
+  # 指定したCSSに一致する要素が存在することを検証する
+  expect(page).to have_css "h#subheading"
+  # 指定したセレクタに一致する要素が存在することを検証する
+  expect(page).to have_selector "ul li"
+  # 現在のパスが指定されたパスであることを検証する
+  expect(page).to have_current_path "/projects/new"
+end
+```
+
 # 設定
 ```
 # 必要なGem
@@ -45,6 +92,7 @@ group :development, :test do
   gem 'spring-commands-rspec' # テストの起動を高速化
   gem 'factory_bot_rails' # テストデータの作成
   gem 'database_cleaner-active_record' # テストデータの削除
+  gem 'capybara' # ブラウザ操作。システムspecで使用。
 end
 
 # .rspecファイル
