@@ -88,11 +88,19 @@ end
 ```
 # 必要なGem
 group :development, :test do
-  gem 'rspec-rails' # Rspec
-  gem 'spring-commands-rspec' # テストの起動を高速化
-  gem 'factory_bot_rails' # テストデータの作成
-  gem 'database_cleaner-active_record' # テストデータの削除
-  gem 'capybara' # ブラウザ操作。システムspecで使用。
+  # Rspec
+  gem 'rspec-rails'
+  # テストの起動を高速化
+  gem 'spring-commands-rspec'
+  # テストデータの作成
+  gem 'factory_bot_rails'
+  # テストデータの削除
+  gem 'database_cleaner-active_record'
+  # ブラウザ操作。システムspecで使用。
+  gem 'capybara'
+  # テスト失敗時に生成するHTMLを自動で開く。システムspecで使用。
+  # ※ テストコードに save_and_open_page を埋め込む必要有
+  gem 'launchy'
 end
 
 # .rspecファイル
