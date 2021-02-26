@@ -122,9 +122,21 @@ RspecでJavascriptのテストを実施する時
 # メモ
 
 * テストコードを書く順番
- 1. describe(テスト内容の主題、大枠)、context(テスト内容の状態、状況)でテストケースを整理
- 2. it(テスト実行部分で)でテストコードを記載
- 3. before(前提条件)、let(共通変数)、shared_exampleなどで共通化、DRYに。
+  1. describe(テスト内容の主題、大枠)、context(テスト内容の状態、状況)でテストケースを整理
+  2. it(テスト実行部分で)でテストコードを記載
+  3. before(前提条件)、let(共通変数)、shared_exampleなどで共通化、DRYに。
+
+* DRYを検討する時
+  * before → let
+  * shared_context → DRYになりすぎないように検討
+  * spec/supportにログインなどの共通処理のファイルを作成する
+  * aggregate_failuresで似たようなexpectは集約
+```
+aggregate_failures do
+ expect(response).to be_successful
+ expect(response).to have_http_status "200"
+end
+```
 
 # コントローラテスト
 * 手順
