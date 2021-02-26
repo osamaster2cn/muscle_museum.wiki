@@ -106,6 +106,8 @@ group :development, :test do
   gem 'launchy'
   # テストを実行するブラウザ
   gem 'webdrivers
+  # 簡素に記載できるマッチャを提供
+  gem 'shoulda-matchers'
 end
 
 # .rspecファイル
