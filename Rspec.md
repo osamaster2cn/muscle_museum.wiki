@@ -9,6 +9,9 @@ bin/rails g rspec:model モデル名
 # コントローラspecの生成
 bin/rails g rspec:controller コントローラ名
 
+# リクエストspecの生成
+bin/rails g rspec:request コントローラ名
+
 # フィーチャーspecの生成(古)
 bin/rails g rspec:feature フィーチャー名
 
