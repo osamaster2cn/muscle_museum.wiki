@@ -32,6 +32,8 @@ bundle update
 
 [RubyonRails:deviseのエラーメッセージをカスタマイズする方法](https://madogiwa0124.hatenablog.com/entry/2017/06/10/103842)
 
+[devise でメールアドレスのみでユーザー登録を行い、パスワードを後から設定する方法](https://qiita.com/necojackarc/items/bd3286064ed3cd40db6b)
+
 ### simple_form(シンプルにフォームを実装)
 [simple_form](https://github.com/heartcombo/simple_form)
 
