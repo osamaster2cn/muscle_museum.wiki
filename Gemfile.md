@@ -53,3 +53,6 @@ bundle update
 
 ### pry-rails(デバッグツール)
 [【Rails】Pryについて徹底解説！](https://pikawaka.com/rails/pry)
+
+### letter_opener_web(送信メールの確認)
+[letter_opener_web](https://github.com/fgrehm/letter_opener_web)
