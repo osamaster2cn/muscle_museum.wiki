@@ -108,6 +108,10 @@ group :development, :test do
   gem 'webdrivers
   # 簡素に記載できるマッチャを提供
   gem 'shoulda-matchers'
+  # HTTP通信の記録、管理、テストの効率化
+  gem 'vcr'
+  # HTTPをスタブ化する
+  gem 'webmock'
 end
 
 # .rspecファイル
