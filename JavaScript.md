@@ -92,3 +92,46 @@ console.log(characters[0]);
 console.log(characters[1].name);
 
 ```
+
+# クラス
+```
+# クラス定義
+class Animal {
+  // 引数に「name」と「age」を追加してください
+  constructor(name, age) {
+    // 「"レオ"」の代わりに引数nameの値を代入してください
+    this.name = name;
+    
+    // 「3」の代わりに引数ageの値を代入してください
+    this.age = age;
+  }
+}
+
+// 引数に「"モカ"」と「8」を渡してください
+const animal = new Animal("モカ", 8);
+
+console.log(`名前: ${animal.name}`);
+console.log(`年齢: ${animal.age}`);
+
+# クラス内のメソッド定義
+class Animal {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  
+  greet() {
+    console.log("こんにちは");
+  }
+ 
+  info() {
+     console.log(`名前は${this.name}です`);
+     console.log(`${this.age}歳です`);
+  }
+  
+}
+
+const animal = new Animal("レオ", 3);
+animal.greet();
+animal.info();
+```
